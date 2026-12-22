@@ -25,11 +25,14 @@ type a1pWraper struct {
 
 var log = logging.GetLogger()
 
+const A1PBaseURL = "/A1-P/v2"
+
 func SetRESTA1PWraper(e *echo.Echo, version string, a1pController controller.A1PController) {
 	wraper := &a1pWraper{
 		version:       version,
 		a1pController: a1pController,
 	}
+	a1p.RegisterHandlersWithBaseURL(e, wraper, A1PBaseURL)
 	a1p.RegisterHandlers(e, wraper)
 }
 
